@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zeynep & Sinan Nişan Davetiyesi</title>
+    <!-- Tasarımdaki el yazısı ve modern fontlara uygun Google Fontları -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-top: #F7DFB9;
+            --bg-bottom: #E8C496;
+            --text-brown: #6C4832;
+            --text-dark: #4A2E1D;
+            --accent-gold: #B8864B;
+            --card-bg: rgba(255, 250, 242, 0.65);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(180deg, var(--bg-top) 0%, #F2D3A4 50%, var(--bg-bottom) 100%);
+            color: var(--text-brown);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Telefon ve Masaüstü için Ortalanmış Zarif Konteyner */
+        .invitation-wrapper {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            position: relative;
+            box-shadow: 0 10px 40px rgba(74, 46, 29, 0.15);
+            background: linear-gradient(180deg, #F8E2BF 0%, #F3D5A8 45%, #E7C291 100%);
+            overflow: hidden;
+            padding-bottom: 50px;
+        }
+
+        /* Arka planda süzülen hafif altın parıltılar */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.5) 1px, transparent 1px),
+                              radial-gradient(rgba(184, 134, 75, 0.25) 1.5px, transparent 1.5px);
+            background-size: 50px 50px;
+            background-position: 0 0, 25px 25px;
+            animation: floatBg 25s linear infinite;
+        }
+
+        @keyframes floatBg {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-50px); }
+        }
+
+        section {
+            position: relative;
+            z-index: 1;
+            padding: 35px 24px;
+            text-align: center;
+        }
+
+        /* 1. BÖLÜM: KAPAK & FOTOĞRAF */
+        .hero-section {
+            padding-top: 45px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .names-title {
+            font-family: 'Caveat', cursive;
+            font-size: 3.4rem;
+            font-weight: 700;
+            color: var(--text-brown);
+            line-height: 1.1;
+            margin-bottom: 22px;
+            text-shadow: 0 2px 10px rgba(255,255,255,0.4);
+            opacity: 0;
+            transform: translateY(-20px);
+            animation: fadeDown 1s ease forwards 0.2s;
+        }
+
+        .photo-frame {
+            width: 100%;
+            max-width: 390px;
+            aspect-ratio: 4 / 4.4;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(108, 72, 50, 0.22);
+            border: 4px solid rgba(255, 248, 238, 0.7);
+            position: relative;
+            opacity: 0;
+            transform: scale(0.95);
+            animation: zoomIn 1.1s ease forwards 0.5s;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 8s ease;
+        }
+
+        .photo-frame:hover img {
+            transform: scale(1.04);
+        }
+
+        .subtitle-script {
+            font-family: 'Caveat', cursive;
+            font-size: 3.6rem;
+            font-weight: 700;
+            color: var(--text-brown);
+            margin-top: 20px;
+            opacity: 0;
+            transform: translateY(20px);
+            animation: fadeUp 1s ease forwards 0.8s;
+        }
+
+        /* Aşağı Kaydır İkonu */
+        .scroll-indicator {
+            margin-top: 15px;
+            font-size: 0.8rem;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: var(--text-brown);
+            opacity: 0.75;
+            animation: bounce 2s infinite;
+        }
+
+        /* 2. BÖLÜM: DAVET METNİ, YÜZÜK ANİMASYONU & DETAYLAR */
+        .details-section {
+            margin-top: 10px;
+        }
+
+        .invite-text {
+            font-size: 1.25rem;
+            font-weight: 500;
+            line-height: 1.5;
+            color: var(--text-brown);
+            margin-bottom: 24px;
+        }
+
+        .date-badge {
+            display: inline-block;
+            padding: 12px 22px;
+            background: var(--card-bg);
+            border: 1px solid rgba(108, 72, 50, 0.2);
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            letter-spacing: 0.3px;
+            box-shadow: 0 4px 15px rgba(108, 72, 50, 0.08);
+            margin-bottom: 28px;
+        }
+
+        /* Yüzük İllüstrasyonu ve Kalp Atışı/Parıltı Animasyonu */
+        .rings-container {
+            width: 270px;
+            margin: 10px auto 30px auto;
+            position: relative;
+            animation: gentleFloat 4s ease-in-out infinite;
+        }
+
+        .rings-svg {
+            width: 100%;
+            height: auto;
+            overflow: visible;
+        }
+
+        .diamond-sparkle {
+            transform-origin: 95px 45px;
+            animation: sparkle 3s ease-in-out infinite;
+        }
+
+        /* Geri Sayım Sayacı */
+        .countdown-box {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 25px 0 32px 0;
+        }
+
+        .time-unit {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 12px 5px;
+            border: 1px solid rgba(108, 72, 50, 0.15);
+            box-shadow: 0 4px 12px rgba(108, 72, 50, 0.06);
+        }
+
+        .time-unit span {
+            display: block;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .time-unit small {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-brown);
+        }
+
+        /* Adres ve Konum Kartı */
+        .venue-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(6px);
+            border-radius: 18px;
+            padding: 26px 20px;
+            border: 1px solid rgba(108, 72, 50, 0.18);
+            box-shadow: 0 8px 25px rgba(108, 72, 50, 0.09);
+        }
+
+        .venue-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 8px;
+        }
+
+        .venue-address {
+            font-size: 0.95rem;
+            line-height: 1.55;
+            color: var(--text-brown);
+            margin-bottom: 22px;
+        }
+
+        .map-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background-color: var(--text-brown);
+            color: #FFF8EE;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            box-shadow: 0 6px 18px rgba(108, 72, 50, 0.28);
+            transition: all 0.3s ease;
+        }
+
+        .map-btn:hover {
+            background-color: var(--text-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 22px rgba(108, 72, 50, 0.35);
+        }
+
+        /* Kaydırma (Scroll) ile Görünme Sınıfı */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Animasyon Tanımları */
+        @keyframes fadeDown {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes zoomIn {
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-6px); }
+            60% { transform: translateY(-3px); }
+        }
+        @keyframes gentleFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        @keyframes sparkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.06); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="particles"></div>
+
+    <main class="invitation-wrapper">
+        
+        <!-- 1. SAYFA BÖLÜMÜ -->
+        <section class="hero-section">
+            <h1 class="names-title">Zeynep &amp; Sinan</h1>
+
+            <div class="photo-frame">
+                <!-- =================================================================
+                     FOTOĞRAF DEĞİŞTİRME ALANI:
+                     Kendi fotoğrafınızı GitHub'a yükledikten sonra (örneğin: cift.jpg)
+                     aşağıdaki src="..." kısmını src="cift.jpg" olarak değiştirin.
+                     ================================================================= -->
+                <img id="couple-photo" 
+                     src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=900&q=85" 
+                     alt="Zeynep ve Sinan">
+            </div>
+
+            <h2 class="subtitle-script">Nişanlanıyor</h2>
+            <div class="scroll-indicator">Detaylar için kaydırın ↓</div>
+        </section>
+
+        <!-- 2. SAYFA BÖLÜMÜ -->
+        <section class="details-section">
+            <p class="invite-text reveal">
+                Bu mutlu günümüzde<br>
+                sizleri de aramızda<br>
+                görmek isteriz.
+            </p>
+
+            <div class="date-badge reveal">
+                30 Ocak 2027 • Cumartesi • 20:00
+            </div>
+
+            <!-- Tasarımdaki Tektaş ve Alyans Çizimi (Vektörel SVG) -->
+            <div class="rings-container reveal">
+                <svg class="rings-svg" viewBox="0 0 320 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Sağdaki Alyans (Sinan) -->
+                    <circle cx="205" cy="115" r="72" stroke="#6C4832" stroke-width="4.5"/>
+                    <circle cx="205" cy="115" r="64" stroke="#6C4832" stroke-width="2.5"/>
+                    <text x="215" y="112" fill="#6C4832" font-family="Montserrat, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Sinan</text>
+
+                    <!-- Soldaki Tektaş Yüzük (Zeynep) -->
+                    <circle cx="115" cy="132" r="72" stroke="#6C4832" stroke-width="4.5" fill="#F4D7AA" fill-opacity="0.35"/>
+                    <circle cx="115" cy="132" r="64" stroke="#6C4832" stroke-width="2.5"/>
+                    <text x="103" y="148" fill="#6C4832" font-family="Montserrat, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Zeynep</text>
+
+                    <!-- Tektaş Pırlanta -->
+                    <g class="diamond-sparkle">
+                        <polygon points="75,32 112,24 132,39 102,65 65,50" fill="#FFF7EB" stroke="#6C4832" stroke-width="3.5" stroke-linejoin="round"/>
+                        <polyline points="65,50 96,43 132,39" stroke="#6C4832" stroke-width="2.5" stroke-linejoin="round"/>
+                        <polyline points="75,32 96,43 112,24" stroke="#6C4832" stroke-width="2.5" stroke-linejoin="round"/>
+                        <line x1="96" y1="43" x2="102" y2="65" stroke="#6C4832" stroke-width="2.5"/>
+                    </g>
+                </svg>
+            </div>
+
+            <!-- Canlı Geri Sayım Sayacı -->
+            <div class="countdown-box reveal" id="countdown">
+                <div class="time-unit"><span id="days">00</span><small>Gün</small></div>
+                <div class="time-unit"><span id="hours">00</span><small>Saat</small></div>
+                <div class="time-unit"><span id="minutes">00</span><small>Dakika</small></div>
+                <div class="time-unit"><span id="seconds">00</span><small>Saniye</small></div>
+            </div>
+
+            <!-- Adres ve Harita Yönlendirmesi -->
+            <div class="venue-card reveal">
+                <div class="venue-title">Adres: Melona Davet Salonu</div>
+                <p class="venue-address">
+                    Kazım Karabekir, Adem Yavuz Cd. 118/A,<br>
+                    34764 Ümraniye/İstanbul
+                </p>
+                <a class="map-btn" 
+                   href="https://www.google.com/maps/search/?api=1&query=Melona+Davet+Salonu+Kazım+Karabekir+Adem+Yavuz+Cd.+118/A+Ümraniye+İstanbul" 
+                   target="_blank" 
+                   rel="noopener noreferrer">
+                    📍 Konumu haritada aç →
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // 1. Geri Sayım Sayacı (30 Ocak 2027 - 20:00)
+        const targetDate = new Date("2027-01-30T20:00:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            if (distance < 0) {
+                document.getElementById("countdown").innerHTML = "<div style='grid-column: span 4; font-weight: 600;'>Mutlu günümüz geldi!</div>";
+                return;
+            }
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = String(days).padStart(2, '0');
+            document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+            document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // 2. Kaydırdıkça Beliren Animasyonlar (Scroll Reveal)
+        function revealElements() {
+            const reveals = document.querySelectorAll(".reveal");
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 70;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", revealElements);
+        // Sayfa ilk açıldığında ekran boyutuna göre görünür öğeleri tetikle
+        revealElements();
+    </script>
+</body>
+</html>

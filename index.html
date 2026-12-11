@@ -347,12 +347,12 @@
                     <!-- Sağdaki Alyans (Sinan) -->
                     <circle cx="205" cy="115" r="72" stroke="#6C4832" stroke-width="4.5"/>
                     <circle cx="205" cy="115" r="64" stroke="#6C4832" stroke-width="2.5"/>
-                    <text x="215" y="112" fill="#6C4832" font-family="Montserrat, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Sinan</text>
+                    <text x="218" y="121" fill="#6C4832" font-family="Montserrat, sans-serif" font-weight="700" font-size="19" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.4">Sinan</text>
 
                     <!-- Soldaki Tektaş Yüzük (Zeynep) -->
                     <circle cx="115" cy="132" r="72" stroke="#6C4832" stroke-width="4.5" fill="#F4D7AA" fill-opacity="0.35"/>
                     <circle cx="115" cy="132" r="64" stroke="#6C4832" stroke-width="2.5"/>
-                    <text x="103" y="148" fill="#6C4832" font-family="Montserrat, sans-serif" font-weight="700" font-size="21" text-anchor="middle">Zeynep</text>
+                    <text x="103" y="140" fill="#6C4832" font-family="Montserrat, sans-serif" font-weight="700" font-size="19" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.4">Zeynep</text>
 
                     <!-- Tektaş Pırlanta -->
                     <g class="diamond-sparkle">
@@ -405,34 +405,4 @@
 
             const days = Math.floor(distance / (1000 * 60 * 60 * 24));
             const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
-
-            document.getElementById("days").innerText = String(days).padStart(2, '0');
-            document.getElementById("hours").innerText = String(hours).padStart(2, '0');
-            document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
-            document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
-        }
-
-        setInterval(updateCountdown, 1000);
-        updateCountdown();
-
-        // 2. Kaydırdıkça Beliren Animasyonlar (Scroll Reveal)
-        function revealElements() {
-            const reveals = document.querySelectorAll(".reveal");
-            for (let i = 0; i < reveals.length; i++) {
-                const windowHeight = window.innerHeight;
-                const elementTop = reveals[i].getBoundingClientRect().top;
-                const elementVisible = 70;
-                if (elementTop < windowHeight - elementVisible) {
-                    reveals[i].classList.add("active");
-                }
-            }
-        }
-
-        window.addEventListener("scroll", revealElements);
-        // Sayfa ilk açıldığında ekran boyutuna göre görünür öğeleri tetikle
-        revealElements();
-    </script>
-</body>
-</html>
+            const minutes = Math.floor((distance %

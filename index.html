@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zeynep & Sinan Nişan Davetiyesi</title>
-    <!-- Tasarımdaki el yazısı ve modern fontlara uygun Google Fontları -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -35,7 +34,6 @@
             justify-content: center;
         }
 
-        /* Telefon ve Masaüstü için Ortalanmış Zarif Konteyner */
         .invitation-wrapper {
             width: 100%;
             max-width: 480px;
@@ -47,7 +45,6 @@
             padding-bottom: 50px;
         }
 
-        /* Arka planda süzülen hafif altın parıltılar */
         .particles {
             position: fixed;
             top: 0;
@@ -75,7 +72,6 @@
             text-align: center;
         }
 
-        /* 1. BÖLÜM: KAPAK & FOTOĞRAF */
         .hero-section {
             padding-top: 45px;
             display: flex;
@@ -133,7 +129,6 @@
             animation: fadeUp 1s ease forwards 0.8s;
         }
 
-        /* Aşağı Kaydır İkonu */
         .scroll-indicator {
             margin-top: 15px;
             font-size: 0.8rem;
@@ -144,7 +139,6 @@
             animation: bounce 2s infinite;
         }
 
-        /* 2. BÖLÜM: DAVET METNİ, YÜZÜK ANİMASYONU & DETAYLAR */
         .details-section {
             margin-top: 10px;
         }
@@ -171,7 +165,6 @@
             margin-bottom: 28px;
         }
 
-        /* Yüzük İllüstrasyonu ve Kalp Atışı/Parıltı Animasyonu */
         .rings-container {
             width: 270px;
             margin: 10px auto 30px auto;
@@ -190,7 +183,6 @@
             animation: sparkle 3s ease-in-out infinite;
         }
 
-        /* Geri Sayım Sayacı */
         .countdown-box {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -220,7 +212,6 @@
             color: var(--text-brown);
         }
 
-        /* Adres ve Konum Kartı */
         .venue-card {
             background: var(--card-bg);
             backdrop-filter: blur(6px);
@@ -267,19 +258,12 @@
             box-shadow: 0 8px 22px rgba(108, 72, 50, 0.35);
         }
 
-        /* Kaydırma (Scroll) ile Görünme Sınıfı */
         .reveal {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.9s cubic-bezier(0.22, 1, 0.36, 1);
-        }
-
-        .reveal.active {
             opacity: 1;
             transform: translateY(0);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
-        /* Animasyon Tanımları */
         @keyframes fadeDown {
             to { opacity: 1; transform: translateY(0); }
         }
@@ -315,11 +299,7 @@
             <h1 class="names-title">Zeynep &amp; Sinan</h1>
 
             <div class="photo-frame">
-                <!-- =================================================================
-                     FOTOĞRAF DEĞİŞTİRME ALANI:
-                     Kendi fotoğrafınızı GitHub'a yükledikten sonra (örneğin: cift.jpg)
-                     aşağıdaki src="..." kısmını src="cift.jpg" olarak değiştirin.
-                     ================================================================= -->
+                <!-- Kendi fotoğraf dosya adınızı buraya yazın (örneğin: cift.jpg) -->
                 <img id="couple-photo" 
                      src="bizim-foto.jpg" 
                      alt="Zeynep ve Sinan">
@@ -347,12 +327,12 @@
                     <!-- Sağdaki Alyans (Sinan) -->
                     <circle cx="205" cy="115" r="72" stroke="#6C4832" stroke-width="4.5"/>
                     <circle cx="205" cy="115" r="64" stroke="#6C4832" stroke-width="2.5"/>
-                    <text x="218" y="121" fill="#6C4832" font-family="Montserrat, sans-serif" font-weight="700" font-size="19" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.4">Sinan</text>
+                    <text x="224" y="120" fill="#6C4832" font-family="Montserrat, sans-serif" font-weight="700" font-size="18" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.3">Sinan</text>
 
                     <!-- Soldaki Tektaş Yüzük (Zeynep) -->
                     <circle cx="115" cy="132" r="72" stroke="#6C4832" stroke-width="4.5" fill="#F4D7AA" fill-opacity="0.35"/>
                     <circle cx="115" cy="132" r="64" stroke="#6C4832" stroke-width="2.5"/>
-                    <text x="103" y="140" fill="#6C4832" font-family="Montserrat, sans-serif" font-weight="700" font-size="19" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.4">Zeynep</text>
+                    <text x="96" y="142" fill="#6C4832" font-family="Montserrat, sans-serif" font-weight="700" font-size="18" text-anchor="middle" dominant-baseline="middle" letter-spacing="0.3">Zeynep</text>
 
                     <!-- Tektaş Pırlanta -->
                     <g class="diamond-sparkle">
@@ -372,7 +352,7 @@
                 <div class="time-unit"><span id="seconds">00</span><small>Saniye</small></div>
             </div>
 
-            <!-- Adres ve Harita Yönlendirmesi -->
+            <!-- Adres ve Konum Kartı -->
             <div class="venue-card reveal">
                 <div class="venue-title">Adres: Melona Davet Salonu</div>
                 <p class="venue-address">
@@ -391,7 +371,6 @@
     </main>
 
     <script>
-        // 1. Geri Sayım Sayacı (30 Ocak 2027 - 20:00)
         const targetDate = new Date("2027-01-30T20:00:00").getTime();
 
         function updateCountdown() {
@@ -405,4 +384,17 @@
 
             const days = Math.floor(distance / (1000 * 60 * 60 * 24));
             const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-            const minutes = Math.floor((distance %
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = String(days).padStart(2, '0');
+            document.getElementById("hours").innerText = String(hours).padStart(2, '0');
+            document.getElementById("minutes").innerText = String(minutes).padStart(2, '0');
+            document.getElementById("seconds").innerText = String(seconds).padStart(2, '0');
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+    </script>
+</body>
+</html>

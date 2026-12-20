@@ -504,10 +504,10 @@
                 <div class="block-title">Katılım bildirimi</div>
                 <p class="block-text">Gelip gelemeyeceğinizi bize bildirir misiniz?</p>
                 <form class="rsvp-form" id="rsvp-form" novalidate>
-                    <label>Adınız Soyadınız
+                    <label>Katılan İsim-Soyisim-Nickname
                         <input type="text" id="rsvp-name" autocomplete="name" placeholder="Örn. Ayşe Yılmaz" maxlength="60">
                     </label>
-                    <label>Kaç kişi geleceksiniz?
+                    <label>Katılımcı Sayısı
                         <select id="rsvp-count">
                             <option value="1">1 kişi</option>
                             <option value="2">2 kişi</option>
@@ -518,7 +518,8 @@
                     </label>
                     <input type="text" id="rsvp-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
                     <div class="rsvp-err" id="rsvp-err" role="alert"></div>
-                    <div class="btn-row">
+                    <label id="rsvp-status-label">Katılım Durumu</label>
+                    <div class="btn-row" role="group" aria-labelledby="rsvp-status-label">
                         <button class="btn" type="button" id="rsvp-yes">✔ Geliyorum</button>
                         <button class="btn ghost" type="button" id="rsvp-no">✖ Gelemiyorum</button>
                     </div>
@@ -635,7 +636,7 @@
     (function () {
         /* ===== AYARLAR ===== */
         // Google Apps Script web uygulaması URL'si (…/exec ile biter)
-        var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw4P2J-aGAgGYkHiE47lrd3KbpAWBrzPVSYonFPY-XPnoZp8VfzB9P3yYhA0KJ2kVLrpw/exec";
+        var SCRIPT_URL = "";
         /* =================== */
 
         var EV = {
@@ -688,9 +689,9 @@
             yes.disabled = no.disabled = true;
 
             var body = new URLSearchParams();
-            body.set('ad', name);
-            body.set('durum', coming ? 'Geliyor' : 'Gelemiyor');
-            body.set('kisi', coming ? document.getElementById('rsvp-count').value : '0');
+            body.set('Katılan İsim-Soyisim-Nickname', name);
+            body.set('Katılım Durumu', coming ? 'Katılıyor' : 'Katılmıyor');
+            body.set('Katılımcı Sayısı', coming ? document.getElementById('rsvp-count').value : '0');
 
             fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: body })
                 .then(function () {

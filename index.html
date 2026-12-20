@@ -532,8 +532,8 @@
                 <div class="block-title">Günü takvimine ekle</div>
                 <p class="block-text">30 Ocak 2027, Cumartesi, 19:30</p>
                 <div class="btn-row">
-                    <a class="btn" id="gcal-btn" href="#" target="_blank" rel="noopener noreferrer">📅 Google Takvim</a>
-                    <button class="btn ghost" type="button" id="ics-btn">⬇ Apple / Outlook (.ics)</button>
+                    <a class="btn" id="ics-btn" href="nisan.ics">📅 Takvime ekle (iPhone / Android)</a>
+                    <a class="btn ghost" id="gcal-btn" href="#" target="_blank" rel="noopener noreferrer">Google Takvim (web)</a>
                 </div>
             </div>
 
@@ -658,25 +658,6 @@
             "&ctz=Europe/Istanbul";
 
         function esc(t) { return t.replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n"); }
-        var ics = document.getElementById('ics-btn');
-        if (ics) ics.addEventListener('click', function () {
-            var lines = [
-                "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Zeynep-Sinan Nisan//TR", "CALSCALE:GREGORIAN",
-                "BEGIN:VEVENT",
-                "UID:nisan-20270130@sinansigak.github.io",
-                "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""),
-                "DTSTART:" + EV.startUTC, "DTEND:" + EV.endUTC,
-                "SUMMARY:" + esc(EV.title), "DESCRIPTION:" + esc(EV.desc), "LOCATION:" + esc(EV.place),
-                "BEGIN:VALARM", "TRIGGER:-P1D", "ACTION:DISPLAY", "DESCRIPTION:Yarın nişan günü!", "END:VALARM",
-                "END:VEVENT", "END:VCALENDAR"
-            ];
-            var blob = new Blob([lines.join("\r\n")], { type: "text/calendar;charset=utf-8" });
-            var a = document.createElement('a');
-            a.href = URL.createObjectURL(blob);
-            a.download = "zeynep-sinan-nisan.ics";
-            document.body.appendChild(a); a.click(); a.remove();
-            setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
-        });
 
         function rsvp(coming) {
             var nameEl = document.getElementById('rsvp-name');

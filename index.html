@@ -514,7 +514,11 @@
                             <option value="3">3 kişi</option>
                             <option value="4">4 kişi</option>
                             <option value="5">5 kişi</option>
+                            <option value="5+">5+ kişi</option>
                         </select>
+                    </label>
+                    <label id="rsvp-more-wrap" hidden>Tam kişi sayısı (6 ve üzeri)
+                        <input type="number" id="rsvp-more" min="6" max="30" step="1" value="6" inputmode="numeric">
                     </label>
                     <input type="text" id="rsvp-hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
                     <div class="rsvp-err" id="rsvp-err" role="alert"></div>
@@ -668,13 +672,19 @@
             if (!SCRIPT_URL) { err.textContent = "Form henüz yapılandırılmadı."; return; }
             err.textContent = "";
 
+            var count = document.getElementById('rsvp-count').value;
+            if (coming && count === '5+') {
+                var more = parseInt(document.getElementById('rsvp-more').value, 10);
+                if (!(more >= 6 && more <= 30)) { err.textContent = "Lütfen 6 ile 30 arasında bir kişi sayısı yazın."; document.getElementById('rsvp-more').focus(); return; }
+                count = String(more);
+            }
             var yes = document.getElementById('rsvp-yes'), no = document.getElementById('rsvp-no');
             yes.disabled = no.disabled = true;
 
             var body = new URLSearchParams();
             body.set('Katılan İsim-Soyisim-Nickname', name);
             body.set('Katılım Durumu', coming ? 'Katılıyor' : 'Katılmıyor');
-            body.set('Katılımcı Sayısı', coming ? document.getElementById('rsvp-count').value : '0');
+            body.set('Katılımcı Sayısı', coming ? count : '0');
 
             fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', body: body })
                 .then(function () {
@@ -689,6 +699,9 @@
                     err.textContent = "Gönderilemedi, lütfen bağlantınızı kontrol edip tekrar deneyin.";
                 });
         }
+        document.getElementById('rsvp-count').addEventListener('change', function () {
+            document.getElementById('rsvp-more-wrap').hidden = this.value !== '5+';
+        });
         document.getElementById('rsvp-yes').addEventListener('click', function () { rsvp(true); });
         document.getElementById('rsvp-no').addEventListener('click', function () { rsvp(false); });
     })();
